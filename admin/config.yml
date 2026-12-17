@@ -1,0 +1,33 @@
+backend:
+  name: git-gateway
+  branch: main
+
+locale: ar
+media_folder: "images/uploads"
+public_folder: "/images/uploads"
+
+collections:
+  - name: "site_news"
+    label: "أخبار الموقع"
+    files:
+      - name: "news"
+        label: "إدارة الأخبار والمنح"
+        file: "data/news.json"
+        format: "json"
+        fields:
+          - label: "المنشورات"
+            name: "posts"
+            widget: "list"
+            summary: "{{fields.title}} — {{fields.date}}"
+            fields:
+              - {label: "عنوان الخبر", name: "title", widget: "string"}
+              - {label: "تاريخ النشر", name: "date", widget: "datetime", format: "YYYY-MM-DD", date_format: "YYYY-MM-DD", time_format: false}
+              - label: "التصنيف"
+                name: "category"
+                widget: "select"
+                options: ["المنح الدراسية", "أخبار الجامعات", "أخبار الطلاب", "الدراسة بالخارج", "التأشيرات والسفر", "نصائح تعليمية", "أخبار الموقع"]
+              - {label: "ملخص قصير", name: "summary", widget: "text"}
+              - {label: "تفاصيل الخبر", name: "body", widget: "text", required: false}
+              - {label: "صورة", name: "image", widget: "image", required: false}
+              - {label: "رابط المصدر أو التفاصيل", name: "link", widget: "string", required: false}
+              - {label: "رابط الفيديو (يوتيوب أو فيسبوك أو تيك توك)", name: "video_url", widget: "string", required: false}
